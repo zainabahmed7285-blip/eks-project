@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: study-planner
+  namespace: study-planner
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: study-planner
+  template:
+    metadata:
+      labels:
+        app: study-planner
+    spec:
+      containers:
+      - name: app
+        image: 005533349213.dkr.ecr.eu-north-1.amazonaws.com/study-planner:latest
+        ports:
+        - containerPort: 5000
+        resources:
+          requests:
+            cpu: "250m"
+            memory: "256Mi"
